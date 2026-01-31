@@ -1,0 +1,11 @@
+Text chunking is a fundamental technique in natural language processing and information retrieval. When working with large documents, we often need to split them into smaller, manageable pieces that can be processed independently. This is especially important for retrieval-augmented generation (RAG) systems, where the quality of chunks directly impacts the relevance of retrieved context.
+
+There are several approaches to chunking text. Fixed-size chunking simply divides text by character count, optionally with overlap between chunks to preserve context at boundaries. While simple and predictable, this method often breaks sentences mid-thought, losing semantic coherence.
+
+Sentence-based chunking respects natural language boundaries by splitting only at sentence endings. This preserves complete thoughts but can result in highly variable chunk sizes. A document with long, complex sentences will have very different chunk characteristics than one with short, punchy statements.
+
+Recursive chunking takes a hierarchical approach, first trying to split on paragraph boundaries, then sentences, then words if necessary. This method adapts to document structure while maintaining reasonable chunk sizes.
+
+Semantic chunking is the most sophisticated approach. By using embedding models to measure similarity between adjacent segments, it groups together text that discusses related concepts. This produces the most coherent chunks but requires more computational resources.
+
+The choice of chunking strategy depends on your use case. For search applications, semantic chunking often yields the best results. For summarization, sentence-based approaches preserve meaning. For token-limited APIs, fixed-size chunking provides predictable costs.
